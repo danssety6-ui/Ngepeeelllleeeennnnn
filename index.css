@@ -1,0 +1,10 @@
+/* Global stylesheet for Pencatatan Tagihan Listrik */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}

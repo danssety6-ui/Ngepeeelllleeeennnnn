@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penagihan Lapangan - Tegal Ngandong</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Firebase SDK (v8 compat version) for direct connection on Netlify -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet font-bold">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Active bounce animations and shadows */
+        .btn-action:active {
+            transform: scale(0.97);
+        }
+        .slide-tab {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- Top Decorative Header (App Name / Meta) -->
+    <header class="bg-blue-600 text-white shadow-md">
+        <div class="max-w-md mx-auto px-4 py-3 flex text-center justify-between items-center">
+            <h1 class="text-sm font-black tracking-wider uppercase flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                PENCATATAN TEGAL NGANDONG
+            </h1>
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] sm:text-xs font-semibold px-2 py-0.5 bg-blue-700 rounded-full border border-blue-500">Mode Petugas</span>
+                <button onclick="openIpModal()" class="text-[10px] sm:text-xs font-bold text-sky-100 hover:text-white bg-sky-700 hover:bg-sky-800 border border-sky-500 rounded-lg px-2 py-1 transition-all duration-200 shadow-sm flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                    My IP
+                </button>
+                <a href="/" class="text-[10px] sm:text-xs font-bold text-blue-100 hover:text-white bg-blue-800 hover:bg-blue-900 border border-blue-500 rounded-lg px-2.5 py-1 transition-all duration-200 shadow-sm flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Admin
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        <!-- 1. PIN VERIFICATION SCREEN -->
+        <div id="pin-screen" class="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-6 md:p-8 text-center transition-all duration-300 transform scale-100">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">Verifikasi Agen Lapangan</h2>
+            <p class="text-xs text-gray-500 mt-1.5 mb-6">Silakan masukkan PIN Agen Anda untuk masuk ke sistem penarikan tagihan.</p>
+            
+            <form id="pin-form" class="space-y-4">
+                <div>
+                    <input 
+                        type="password" 
+                        id="pin-input" 
+                        pattern="[0-9]*" 
+                        inputmode="numeric" 
+                        maxlength="6" 
+                        class="w-full text-center tracking-[1em] font-mono text-2xl py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-colors" 
+                        placeholder="••••••" 
+                        required 
+                        autocomplete="off"
+                    />
+                    <p id="pin-error" class="text-red-500 font-semibold text-xs mt-2 hidden">PIN salah, silakan coba lagi.</p>
+                </div>
+                <button type="submit" class="btn-action w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition-all duration-200">
+                    Masuk Aplikasi &rarr;
+                </button>
+            </form>
+        </div>
+
+        <!-- 2. MAIN APP SCREEN (HIDDEN BY DEFAULT) -->
+        <div id="app-screen" class="w-full max-w-md bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden transition-all duration-300 hidden">
+            <!-- Filter & Controls Toolbar -->
+            <div class="bg-gray-50 border-b border-gray-100 p-4 space-y-4">
+                <!-- Select Month & Year -->
+                <div class="flex gap-2">
+                    <div class="flex-grow">
+                        <label class="block text-[10px] uppercase font-black tracking-wider text-gray-500 mb-1">Bulan</label>
+                        <select id="month-select" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-xs font-semibold text-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none select-month"></select>
+                    </div>
+                    <div class="w-24">
+                        <label class="block text-[10px] uppercase font-black tracking-wider text-gray-500 mb-1">Tahun</label>
+                        <select id="year-select" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-xs font-semibold text-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none select-year"></select>
+                    </div>
+                </div>
+
+                <!-- RT Focus Mode Tab Switcher (ALL, RT 05, RT 06) -->
+                <div>
+                    <span class="block text-[10px] uppercase font-black tracking-wider text-gray-500 mb-1.5">Fokus RT</span>
+                    <div class="relative flex bg-slate-200/70 p-1 rounded-xl border border-slate-300">
+                        <button id="rt-all-btn" class="rt-tab-btn flex-1 text-center py-2 text-xs font-extrabold rounded-lg z-10 transition-all text-blue-600 bg-white shadow-sm duration-300 select-all" onclick="filterByRT('All')">Semua RT</button>
+                        <button id="rt-05-btn" class="rt-tab-btn flex-1 text-center py-2 text-xs font-extrabold rounded-lg z-10 transition-all text-gray-500 duration-300 select-rt05" onclick="filterByRT('05')">RT 05</button>
+                        <button id="rt-06-btn" class="rt-tab-btn flex-1 text-center py-2 text-xs font-extrabold rounded-lg z-10 transition-all text-gray-500 duration-300 select-rt06" onclick="filterByRT('06')">RT 06</button>
+                    </div>
+                </div>
+
+                <!-- Search box + Sort sequence -->
+                <div class="flex gap-2 items-center">
+                    <div class="relative flex-grow">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input 
+                            type="search" 
+                            id="search-input" 
+                            class="pl-9 pr-3 py-2 w-full text-xs border border-gray-300 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm" 
+                            placeholder="Cari nama atau ID pelanggan..."
+                        />
+                    </div>
+                    
+                    <button id="reverse-btn" class="btn-action bg-slate-200 hover:bg-slate-300 text-slate-700 p-2 rounded-lg text-xs font-semibold flex items-center gap-1 border border-slate-300 button-reverse" title="Balik Urutan Navigasi" onclick="toggleReverse()">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+                        </svg>
+                        Balik
+                    </button>
+                </div>
+            </div>
+
+            <!-- Keterangan Khusus Desember 2026 (Hanya muncul di Desember 2026) -->
+            <div id="december-admin-notice" class="bg-amber-50 border-b border-amber-200 px-4 py-3 text-xs text-amber-900 flex items-start gap-2.5 hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="leading-relaxed">
+                    <strong>Info Desember 2026:</strong> Biaya <strong>Admin Bank</strong> naik dari Rp 3.000 menjadi <strong>Rp 4.500</strong> (sudah masuk di Tagihan Pokok). Biaya Admin Muda-Mudi tetap <strong>Rp 2.000</strong>.
+                </p>
+            </div>
+
+            <!-- Customer Carousel Display View -->
+            <div id="carousel-container" class="flex-grow p-6 flex flex-col justify-between min-h-[360px] bg-sky-50/30 relative">
+                <!-- Status Badge and Index counter -->
+                <div class="flex justify-between items-center mb-4">
+                    <span id="customer-counter" class="text-xs font-black tracking-widest text-slate-400 uppercase">Pelanggan 0 / 0</span>
+                    <span id="rt-badge" class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full text-slate-700 bg-slate-200 border border-slate-300 tracking-wider">RT 05</span>
+                </div>
+
+                <!-- Main Content Data Display -->
+                <div class="flex-grow flex flex-col justify-center my-4">
+                    <div id="customer-id" class="text-5xl sm:text-6xl md:text-7xl font-mono font-black text-indigo-700 tracking-wider break-words text-center">524041 095729</div>
+                    <div id="customer-name" class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 text-center mt-4.5 uppercase leading-tight font-sans">PUJO KARYONO</div>
+                    
+                    <div class="flex justify-center mt-5 mb-3">
+                        <span id="pembayaran-badge" class="px-5 py-2 text-sm font-black tracking-widest uppercase rounded-full shadow-sm">LUNAS</span>
+                    </div>
+
+                    <!-- Financial Detail Box (Tampilan Pokok + Biaya) -->
+                    <div id="financial-details" class="mt-4 bg-white/90 border border-slate-200 rounded-xl p-4 shadow-sm text-sm space-y-2">
+                        <div class="flex justify-between text-gray-500 font-medium">
+                            <span>Tagihan Pokok:</span>
+                            <span id="pokok-val" class="font-bold text-gray-800">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-500 font-medium border-t border-dashed border-gray-100 pt-1.5">
+                            <span>Biaya Admin:</span>
+                            <span id="admin-val" class="font-bold text-gray-800">Rp 0</span>
+                        </div>
+                        <div id="adjustment-row" class="flex justify-between text-red-500 font-bold border-t border-dashed border-gray-100 pt-1.5 hidden">
+                            <span>Penyesuaian (Mei 2026):</span>
+                            <span>+ Rp 3.000</span>
+                        </div>
+                        <hr class="border-gray-100 my-1" />
+                        <div class="flex justify-between text-slate-800 font-black text-base">
+                            <span>Total Bayar:</span>
+                            <span id="total-val" class="text-blue-600 font-extrabold text-lg">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex gap-4 mt-4">
+                    <button id="prev-btn" class="btn-action flex-1 py-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-base rounded-xl transition-all shadow-md active:bg-slate-400/50" onclick="navigate(-1)">
+                        &larr; Sblmny
+                    </button>
+                    <button id="next-btn" class="btn-action flex-[1.5] py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg rounded-xl transition-all shadow-md button-next" onclick="navigate(1)">
+                        Lanjut &rarr;
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quick Progress Bar at bottom of screen -->
+            <div class="w-full bg-slate-100 h-1.5 border-t border-slate-200">
+                <div id="index-progress" class="bg-indigo-600 h-1.5 w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 text-xs font-semibold text-gray-400 bg-slate-100 border-t border-slate-200/50">
+        <p>&copy; 2026 Dibuat oleh Ardan. Mode Lapangan.</p>
+    </footer>
+
+    <!-- Script Handling Static Customers list & Logic integration -->
+    <script>
+        const CUSTOMERS_BASE = [
+            { id: "524041095729", name: "PUJO KARYONO", rt: "05" },
+            { id: "524042004164", name: "ANY TRISTIYANINGSIH", rt: "05" },
+            { id: "524041529877", name: "KAHONO", rt: "05" },
+            { id: "524041143273", name: "HIDAYAT/REJOSATI", rt: "05" },
+            { id: "524041114669", name: "SUKIMIN", rt: "05" },
+            { id: "524041136709", name: "SUPARNO", rt: "05" },
+            { id: "524041136725", name: "PUJO SUWARNO", rt: "05" },
+            { id: "524041137139", name: "WALIYEM (Partinah)", rt: "06" },
+            { id: "524041140243", name: "SANTO SUWITO (Mariyo)", rt: "05" },
+            { id: "524041140250", name: "PAIROREJO (Tego)", rt: "05" },
+            { id: "524041140276", name: "KARDI SUHARJO (Hartini)", rt: "06" },
+            { id: "524041352873", name: "SUMANTO (Hartini 2)", rt: "06" },
+            { id: "524041141636", name: "YITNO HARTONO", rt: "05" },
+            { id: "524041141644", name: "PURNOMO SUKISNO (Sartono)", rt: "05" },
+            { id: "524041141677", name: "LUGIYEM", rt: "06" },
+            { id: "524041141715", name: "RANTO HARTONO", rt: "05" },
+            { id: "524041141756", name: "SURYONO (Besur rt5)", rt: "05" },
+            { id: "524041143813", name: "NY KISWO SUWARTO", rt: "06" },
+            { id: "524041143854", "name": "YADI SUPRAPTO", "rt": "05" },
+            { id: "524041144123", "name": "MINAR SUTRISNO (Sahid)", "rt": "05" },
+            { id: "524041221204", "name": "SURATNO (Hendrik)", "rt": "06" },
+            { id: "524041304115", "name": "SARWANTO", "rt": "06" },
+            { id: "524041414303", "name": "SURAJI", "rt": "06" },
+            { id: "524041443132", "name": "TENTREM", "rt": "06" },
+            { id: "524041464087", "name": "TARNO MULYONO", "rt": "05" },
+            { id: "524041464730", "name": "GIYONO WARNO SUMARTO", "rt": "05" },
+            { id: "524041464748", "name": "PARDI KARDI SUKARNO", "rt": "05" },
+            { id: "524041478690", "name": "DIBYO SUSANTO", "rt": "06" },
+            { id: "524041508063", "name": "NY.SRI NGABEKTI (Rudi)", "rt": "06" },
+            { id: "524041516672", "name": "SALIMAN HARJO SUKARTO (Suraji)", "rt": "06" },
+            { id: "524041523937", "name": "NY. PAIYEM MARTOMIHARJO (Sipon)", "rt": "06" }
+        ];
+
+        const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+        const CURRENT_YEAR_STR = new Date().getFullYear().toString();
+        const CURRENT_MONTH_STR = MONTHS[new Date().getMonth()];
+
+        // App States
+        let currentYear = CURRENT_YEAR_STR;
+        let currentMonth = CURRENT_MONTH_STR;
+        let activeRT = 'All';
+        let searchQuery = '';
+        let isReversed = true; // Reversed by default based on the provided template setup
+        let currentIndex = 0;
+        let billingCache = {}; // Real-time cached results fetched from Express API
+
+        // Dynamic lists
+        let filteredList = [];
+
+        // UI references
+        const pinScreen = document.getElementById('pin-screen');
+        const appScreen = document.getElementById('app-screen');
+        const pinForm = document.getElementById('pin-form');
+        const pinInput = document.getElementById('pin-input');
+        const pinError = document.getElementById('pin-error');
+
+        const monthSelect = document.getElementById('month-select');
+        const yearSelect = document.getElementById('year-select');
+        const searchInput = document.getElementById('search-input');
+
+        const customerCounter = document.getElementById('customer-counter');
+        const rtBadge = document.getElementById('rt-badge');
+        const customerIdEl = document.getElementById('customer-id');
+        const customerNameEl = document.getElementById('customer-name');
+        const pembayaranBadge = document.getElementById('pembayaran-badge');
+
+        const pokokValEl = document.getElementById('pokok-val');
+        const adminValEl = document.getElementById('admin-val');
+        const adjustmentRow = document.getElementById('adjustment-row');
+        const decemberAdminNotice = document.getElementById('december-admin-notice');
+        const totalValEl = document.getElementById('total-val');
+        const indexProgress = document.getElementById('index-progress');
+
+        // Check verification on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initSelects();
+            const isVerified = localStorage.getItem('agent_verified') === 'true';
+            if (isVerified) {
+                showApp();
+            }
+        });
+
+        function initSelects() {
+            // Populate Months dropdown
+            MONTHS.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m;
+                if (m === currentMonth) opt.selected = true;
+                monthSelect.appendChild(opt);
+            });
+
+            // Populate Years dropdown (Current and next 5 years)
+            const currentYearInt = new Date().getFullYear();
+            for (let i = 0; i < 6; i++) {
+                const yr = String(currentYearInt + i);
+                const opt = document.createElement('option');
+                opt.value = yr;
+                opt.textContent = yr;
+                if (yr === currentYear) opt.selected = true;
+                yearSelect.appendChild(opt);
+            }
+
+            // Register listeners
+            monthSelect.addEventListener('change', (e) => {
+                currentMonth = e.target.value;
+                currentIndex = 0;
+                updateDisplay();
+            });
+
+            yearSelect.addEventListener('change', (e) => {
+                currentYear = e.target.value;
+                currentIndex = 0;
+                fetchBillingData();
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                rebuildFilteredList();
+                currentIndex = 0;
+                renderCurrentIndex();
+            });
+        }
+
+        // Auth management
+        pinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pinVal = pinInput.value.trim();
+            if (pinVal === '181203') {
+                localStorage.setItem('agent_verified', 'true');
+                showApp();
+            } else {
+                pinError.classList.remove('hidden');
+                pinInput.value = '';
+                pinInput.focus();
+            }
+        });
+
+        function showApp() {
+            pinScreen.classList.add('hidden');
+            appScreen.classList.remove('hidden');
+            fetchBillingData();
+        }
+
+        // Initialize Firebase for direct connection to Firestore (works on Netlify)
+        const firebaseConfig = {
+            apiKey: "AIzaSyALYjbZnHcmyDNms4o1pCYYZ2QSWqAzfzU",
+            authDomain: "tagihanlistrik-5dda8.firebaseapp.com",
+            projectId: "tagihanlistrik-5dda8",
+            storageBucket: "tagihanlistrik-5dda8.appspot.com",
+            messagingSenderId: "565421097281",
+            appId: "1:565421097281:web:72a931a5fc779ebd9aa1c0",
+            measurementId: "G-8BRLXRQW3F"
+        };
+        
+        let db = null;
+        if (typeof firebase !== 'undefined') {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                console.log("Firebase initialized in payment page");
+            } catch (err) {
+                console.error("Firebase initialization failed:", err);
+            }
+        }
+
+        let firestoreUnsubscribe = null;
+
+        // Fetch billing data: Try direct Firebase Firestore first, fallback to Express API
+        async function fetchBillingData() {
+            if (firestoreUnsubscribe) {
+                firestoreUnsubscribe();
+                firestoreUnsubscribe = null;
+            }
+
+            if (db) {
+                console.log(`Setting up real-time Firestore listener for year ${currentYear}...`);
+                firestoreUnsubscribe = db.collection('public_shared').doc(`billing_${currentYear}`).onSnapshot((docSnap) => {
+                    if (docSnap.exists) {
+                        const payload = docSnap.data();
+                        billingCache = payload.data || {};
+                        console.log(`Direct Firestore sync success for year ${currentYear}`);
+                        rebuildFilteredList();
+                        renderCurrentIndex();
+                    } else {
+                        console.warn(`No public document for year ${currentYear}, attempting Express API fallback...`);
+                        fetchFromExpressApi();
+                    }
+                }, (err) => {
+                    console.warn("Firestore public doc unavailable, switching to Express API fallback:", err?.message || err);
+                    fetchFromExpressApi();
+                });
+            } else {
+                await fetchFromExpressApi();
+            }
+        }
+
+        async function fetchFromExpressApi() {
+            try {
+                const res = await fetch(`/api/billing-data?pin=181203&year=${currentYear}`);
+                if (!res.ok) throw new Error("Gagal memanggil API");
+                const result = await res.json();
+                if (result.status) {
+                    billingCache = result.data || {};
+                }
+            } catch (e) {
+                console.error("Gagal sinkronisasi data dari server, menggunakan mockup lokal default.", e);
+            }
+            rebuildFilteredList();
+            renderCurrentIndex();
+        }
+
+        // Re-calculations of Bills based on original App Logic rules
+        function roundBasedOnRule(value) {
+            if (!value || value === 0) return 0;
+            const remainder = value % 1000;
+            if (remainder > 400) {
+                return Math.ceil(value / 1000) * 1000;
+            }
+            return Math.floor(value / 1000) * 1000;
+        }
+
+        function calculateTotal(bill) {
+            if (!bill || bill === 0) return 0;
+            const totalWithAdmin = bill + 2000;
+            return roundBasedOnRule(totalWithAdmin);
+        }
+
+        // Filter and arrange sequence of customers
+        function rebuildFilteredList() {
+            let list = [...CUSTOMERS_BASE];
+            
+            // Filter by search query
+            if (searchQuery) {
+                list = list.filter(c => c.name.toLowerCase().includes(searchQuery) || c.id.includes(searchQuery));
+            }
+
+            // Filter by Focus RT tabs
+            if (activeRT !== 'All') {
+                list = list.filter(c => c.rt === activeRT);
+            }
+
+            // Sort sequence
+            if (isReversed) {
+                list.reverse();
+            }
+
+            filteredList = list;
+        }
+
+        function toggleReverse() {
+            isReversed = !isReversed;
+            const btn = document.getElementById('reverse-btn');
+            if (isReversed) {
+                btn.classList.add('bg-blue-100', 'text-blue-700', 'border-blue-300');
+                btn.classList.remove('bg-slate-200', 'text-slate-700', 'border-slate-300');
+            } else {
+                btn.classList.remove('bg-blue-100', 'text-blue-700', 'border-blue-300');
+                btn.classList.add('bg-slate-200', 'text-slate-700', 'border-slate-300');
+            }
+            rebuildFilteredList();
+            currentIndex = 0;
+            renderCurrentIndex();
+        }
+
+        function filterByRT(rt) {
+            activeRT = rt;
+            
+            // Highlight active button
+            const allBtn = document.getElementById('rt-all-btn');
+            const rt05Btn = document.getElementById('rt-05-btn');
+            const rt06Btn = document.getElementById('rt-06-btn');
+
+            [allBtn, rt05Btn, rt06Btn].forEach(btn => {
+                btn.className = "rt-tab-btn flex-1 text-center py-2 text-xs font-extrabold rounded-lg transition-all duration-300 text-gray-500 hover:text-gray-700";
+            });
+
+            const activeBtn = rt === 'All' ? allBtn : (rt === '05' ? rt05Btn : rt06Btn);
+            activeBtn.className = "rt-tab-btn flex-1 text-center py-2 text-xs font-extrabold rounded-lg transition-all duration-300 text-blue-600 bg-white shadow-sm border border-slate-100";
+
+            rebuildFilteredList();
+            currentIndex = 0;
+            renderCurrentIndex();
+        }
+
+        // Navigate within carousel list
+        function navigate(direction) {
+            if (filteredList.length === 0) return;
+            currentIndex += direction;
+            if (currentIndex >= filteredList.length) {
+                currentIndex = 0; // wrap back to start
+            } else if (currentIndex < 0) {
+                currentIndex = filteredList.length - 1; // wrap to final
+            }
+            renderCurrentIndex();
+        }
+
+        // Render current index display
+        function updateDisplay() {
+            renderCurrentIndex();
+        }
+
+        function renderCurrentIndex() {
+            // Tampilkan keterangan kenaikan Admin Bank HANYA di bulan Desember 2026
+            if (decemberAdminNotice) {
+                if (currentMonth === 'Desember' && currentYear === '2026') {
+                    decemberAdminNotice.classList.remove('hidden');
+                } else {
+                    decemberAdminNotice.classList.add('hidden');
+                }
+            }
+
+            if (filteredList.length === 0) {
+                customerCounter.textContent = "Pelanggan 0 / 0";
+                customerIdEl.textContent = "—";
+                customerNameEl.textContent = "TIDAK ADA DATA";
+                rtBadge.textContent = "—";
+                pembayaranBadge.className = "px-5 py-2 text-sm font-black tracking-widest uppercase rounded-full bg-gray-200 text-gray-500 border border-gray-300 shadow-sm";
+                pembayaranBadge.textContent = "—";
+
+                pokokValEl.textContent = "Rp 0";
+                adminValEl.textContent = "Rp 0";
+                adjustmentRow.classList.add('hidden');
+                totalValEl.textContent = "Rp 0";
+                indexProgress.style.width = `0%`;
+                return;
+            }
+
+            const currentCust = filteredList[currentIndex];
+            customerCounter.textContent = `Pelanggan ${currentIndex + 1} / ${filteredList.length}`;
+            
+            // Split and format customer ID
+            const formattedID = currentCust.id.substring(0, 6) + ' ' + currentCust.id.substring(6);
+            customerIdEl.textContent = formattedID;
+            customerNameEl.textContent = currentCust.name;
+            rtBadge.textContent = `RT ${currentCust.rt}`;
+
+            // Check details from cache
+            const record = billingCache[currentCust.id]?.[currentMonth] || {};
+            const isPaid = record.paid || false;
+            const billValue = record.bill || 0;
+
+            // Compute values using formula
+            const showAdjustment = (currentMonth === 'Mei' && currentYear === '2026') && (billValue > 0);
+            const basicBill = billValue;
+            const adminFee = billValue > 0 ? 2000 : 0;
+            let finalTotal = calculateTotal(billValue);
+            
+            if (showAdjustment) {
+                finalTotal += 3000;
+                adjustmentRow.classList.remove('hidden');
+            } else {
+                adjustmentRow.classList.add('hidden');
+            }
+
+            // Display numerical values
+            pokokValEl.textContent = `Rp ${basicBill.toLocaleString('id-ID')}`;
+            adminValEl.textContent = `Rp ${adminFee.toLocaleString('id-ID')}`;
+            totalValEl.textContent = `Rp ${finalTotal.toLocaleString('id-ID')}`;
+
+            // Render Paid Badge and Card Color Shift
+            const container = document.getElementById('carousel-container');
+            if (isPaid) {
+                pembayaranBadge.className = "px-5 py-2 text-sm font-black tracking-widest uppercase rounded-full bg-emerald-500 text-white shadow-md border border-emerald-400 animate-pulse";
+                pembayaranBadge.textContent = "LUNAS";
+                container.className = "flex-grow p-6 flex flex-col justify-between min-h-[360px] bg-emerald-50/50 transition-colors duration-500 border-x-4 border-emerald-500/20";
+            } else {
+                pembayaranBadge.className = "px-5 py-2 text-sm font-black tracking-widest uppercase rounded-full bg-rose-500 text-white shadow-md border border-rose-400";
+                pembayaranBadge.textContent = "BELUM LUNAS";
+                container.className = "flex-grow p-6 flex flex-col justify-between min-h-[360px] bg-slate-50/50 transition-colors duration-500 border-x-4 border-slate-300/10";
+            }
+
+            // Update Progress Bar value
+            const progressPct = ((currentIndex + 1) / filteredList.length) * 100;
+            indexProgress.style.width = `${progressPct}%`;
+        }
+
+        // --- MY IP MODAL LOGIC ---
+        function openIpModal() {
+            document.getElementById('myip-modal').classList.remove('hidden');
+            fetchDeviceIpInPayment();
+        }
+
+        function closeIpModal() {
+            document.getElementById('myip-modal').classList.add('hidden');
+        }
+
+        async function fetchDeviceIpInPayment() {
+            const ipEl = document.getElementById('myip-value');
+            const serverEl = document.getElementById('myip-server');
+            ipEl.textContent = 'Mendeteksi...';
+            serverEl.textContent = 'Mendeteksi...';
+
+            try {
+                const res = await fetch('https://api64.ipify.org?format=json');
+                const data = await res.json();
+                ipEl.textContent = data.ip || 'Tidak terdeteksi';
+            } catch {
+                try {
+                    const res4 = await fetch('https://api.ipify.org?format=json');
+                    const data4 = await res4.json();
+                    ipEl.textContent = data4.ip || 'Tidak terdeteksi';
+                } catch {
+                    ipEl.textContent = 'Gagal mendeteksi IP';
+                }
+            }
+
+            try {
+                const sRes = await fetch('/api/my-ip');
+                if (sRes.ok) {
+                    const sData = await sRes.json();
+                    serverEl.textContent = sData.serverIp || 'Hosting Statis (Netlify)';
+                } else {
+                    serverEl.textContent = 'Hosting Statis (Netlify)';
+                }
+            } catch {
+                serverEl.textContent = 'Hosting Statis (Netlify)';
+            }
+        }
+
+        function copyPaymentIp(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            if (!text || text.includes('Mendeteksi') || text.includes('Gagal')) return;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('IP ' + text + ' berhasil disalin!');
+            }).catch(() => {
+                prompt('Salin IP manual:', text);
+            });
+        }
+    </script>
+
+    <!-- My IP Modal for Payment Page -->
+    <div id="myip-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-extrabold text-base text-gray-800 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                    Informasi IP Perangkat
+                </h3>
+                <button onclick="closeIpModal()" class="text-gray-400 hover:text-gray-700 font-bold text-xl">&times;</button>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="p-3 bg-sky-50 rounded-xl border border-sky-200">
+                    <span class="text-xs font-bold text-sky-800 block mb-1">IP Perangkat Anda:</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <code id="myip-value" class="text-xs font-mono font-bold text-gray-800 bg-white px-2 py-1 rounded border border-sky-200 flex-1 break-all">Mendeteksi...</code>
+                        <button onclick="copyPaymentIp('myip-value')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-2.5 py-1 rounded-md shrink-0">Salin</button>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                    <span class="text-xs font-bold text-emerald-800 block mb-1">IP Server / Cloud Run:</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <code id="myip-server" class="text-xs font-mono font-bold text-gray-800 bg-white px-2 py-1 rounded border border-emerald-200 flex-1 break-all">Mendeteksi...</code>
+                        <button onclick="copyPaymentIp('myip-server')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-2.5 py-1 rounded-md shrink-0">Salin</button>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-[11px] text-amber-900">
+                    <p class="mb-1.5 font-semibold">Gunakan IP di atas untuk whitelist di BetaBotz:</p>
+                    <a href="https://api.betabotz.eu.org/profile" target="_blank" class="inline-block font-bold text-amber-700 hover:underline">Buka Profil BetaBotz &rarr;</a>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t">
+                <button onclick="fetchDeviceIpInPayment()" class="px-3 py-1.5 text-xs font-bold text-gray-600 hover:bg-gray-100 rounded-lg">Segarkan</button>
+                <button onclick="closeIpModal()" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Tutup</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

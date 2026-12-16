@@ -1,0 +1,1509 @@
+{
+  "2026": {
+    "524041140243": {
+      "Oktober": {
+        "bill": 57483
+      },
+      "Mei": {
+        "paid": true,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "bill": 52583,
+        "officer": "Bagas"
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 52038,
+        "officer": "dtya"
+      },
+      "April": {
+        "bill": 53394,
+        "paid": true,
+        "officer": "eh"
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 50127
+      },
+      "Januari": {
+        "bill": 55850,
+        "paid": true
+      },
+      "Juni": {
+        "bill": 58028,
+        "officer": "Ardi",
+        "paid": true
+      },
+      "September": {
+        "paid": true,
+        "bill": 62384,
+        "officer": "dtya"
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 45771
+      },
+      "Agustus": {
+        "paid": true,
+        "bill": 53672,
+        "officer": "dtya"
+      }
+    },
+    "524042004164": {
+      "Mei": {
+        "officer": "Bagas",
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true,
+        "bill": 8445
+      },
+      "Maret": {
+        "bill": 5445,
+        "paid": true
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "bill": 8445,
+        "paid": true
+      },
+      "Oktober": {
+        "bill": 8445
+      },
+      "September": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 8445
+      },
+      "Februari": {
+        "notes": "Mas didin",
+        "bill": 5445,
+        "paid": true
+      },
+      "Agustus": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 8445
+      },
+      "April": {
+        "bill": 5445,
+        "officer": "eh",
+        "paid": true
+      },
+      "Juli": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 8445
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 8445
+      }
+    },
+    "524041414303": {
+      "Maret": {
+        "bill": 32159,
+        "paid": true
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 43326
+      },
+      "Juni": {
+        "paid": true,
+        "officer": "Ardi",
+        "bill": 38426
+      },
+      "Agustus": {
+        "notes": "titip",
+        "bill": 44960,
+        "officer": "Ardan",
+        "paid": true
+      },
+      "Februari": {
+        "notes": "Besur pedel",
+        "bill": 35970,
+        "paid": true
+      },
+      "Juli": {
+        "bill": 35703,
+        "paid": true,
+        "officer": "Ardi"
+      },
+      "September": {
+        "officer": "dtya",
+        "bill": 44960,
+        "paid": true
+      },
+      "April": {
+        "officer": "adtyyyyyyy",
+        "paid": true,
+        "bill": 38148
+      },
+      "Mei": {
+        "officer": "Ardi",
+        "paid": true,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "bill": 35703
+      }
+    },
+    "--officers--": [
+      "Adit",
+      "Bagas",
+      "Ardi",
+      "Ardan",
+      "dtya"
+    ],
+    "524041095729": {
+      "Juli": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 37337
+      },
+      "April": {
+        "bill": 31070,
+        "paid": true,
+        "officer": "eh"
+      },
+      "Oktober": {
+        "bill": 19962
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 26169
+      },
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Bagas",
+        "bill": 36792,
+        "paid": true
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 36248
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 32436
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 25625
+      },
+      "September": {
+        "paid": true,
+        "bill": 25902,
+        "officer": "dtya"
+      },
+      "Juni": {
+        "paid": true,
+        "bill": 40604,
+        "officer": "Ardi"
+      }
+    },
+    "524041529877": {
+      "Januari": {
+        "paid": true,
+        "bill": 13093
+      },
+      "Juli": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 9932
+      },
+      "September": {
+        "paid": true,
+        "bill": 10304,
+        "officer": "dtya"
+      },
+      "April": {
+        "officer": "eh",
+        "bill": 7304,
+        "paid": true
+      },
+      "Mei": {
+        "officer": "Bagas",
+        "paid": true,
+        "bill": 11234,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)"
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 10118
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 10490
+      },
+      "Oktober": {
+        "bill": 9932
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 8048
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 6932
+      }
+    },
+    "524041143854": {
+      "April": {
+        "bill": 90965,
+        "paid": true,
+        "officer": "eh"
+      },
+      "Agustus": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 96143
+      },
+      "Juni": {
+        "paid": true,
+        "bill": 100499,
+        "officer": "Ardi"
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 91787
+      },
+      "Februari": {
+        "bill": 87698,
+        "paid": true
+      },
+      "September": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 91787
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 78986
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 94509,
+        "officer": "dtya"
+      },
+      "Mei": {
+        "officer": "Bagas",
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true,
+        "bill": 92876
+      },
+      "Oktober": {
+        "bill": 85253
+      }
+    },
+    "524041478690": {
+      "Maret": {
+        "bill": 44138,
+        "paid": true
+      },
+      "Juni": {
+        "paid": true,
+        "officer": "Ardi",
+        "bill": 68918
+      },
+      "April": {
+        "bill": 55028,
+        "officer": "adtyyyyyyy",
+        "paid": true
+      },
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Ardi",
+        "bill": 57483,
+        "paid": true
+      },
+      "Juli": {
+        "bill": 47682,
+        "paid": true,
+        "officer": "Ardi"
+      },
+      "September": {
+        "bill": 45504,
+        "officer": "dtya",
+        "paid": true
+      },
+      "Januari": {
+        "bill": 59661,
+        "paid": true
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 44960
+      },
+      "Februari": {
+        "bill": 49038,
+        "paid": true
+      }
+    },
+    "524041221204": {
+      "Agustus": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 34614
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 41415
+      },
+      "Maret": {
+        "bill": 38148,
+        "paid": true
+      },
+      "Juni": {
+        "paid": true,
+        "officer": "Ardi",
+        "bill": 49316
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 45504
+      },
+      "April": {
+        "officer": "eh",
+        "bill": 43593,
+        "paid": true
+      },
+      "Juli": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 38970
+      },
+      "September": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 32436
+      },
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true,
+        "officer": "Bagas",
+        "bill": 45504
+      }
+    },
+    "524041140250": {
+      "Juli": {
+        "officer": "dtya",
+        "bill": 35703,
+        "paid": true
+      },
+      "Agustus": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 29714
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 50405
+      },
+      "April": {
+        "paid": true,
+        "bill": 42504,
+        "officer": "eh"
+      },
+      "Mei": {
+        "paid": true,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "bill": 41693,
+        "officer": "Bagas"
+      },
+      "Februari": {
+        "notes": "Mas didin",
+        "paid": true,
+        "bill": 49583
+      },
+      "September": {
+        "bill": 32981,
+        "officer": "dtya",
+        "paid": true
+      },
+      "Maret": {
+        "bill": 48494,
+        "paid": true
+      },
+      "Oktober": {
+        "bill": 39515
+      },
+      "Juni": {
+        "paid": true,
+        "bill": 41693,
+        "officer": "Ardi"
+      }
+    },
+    "524041443132": {
+      "Juli": {
+        "bill": 21150,
+        "paid": true,
+        "officer": "Ardi"
+      },
+      "Maret": {
+        "bill": 12210,
+        "paid": true
+      },
+      "September": {
+        "paid": true,
+        "bill": 17586,
+        "officer": "dtya"
+      },
+      "Februari": {
+        "bill": 16170,
+        "paid": true
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 18378
+      },
+      "Mei": {
+        "paid": true,
+        "bill": 18774,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Ardi"
+      },
+      "April": {
+        "paid": true,
+        "bill": 15774,
+        "officer": "dty"
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 21546
+      },
+      "Juni": {
+        "bill": 19170,
+        "paid": true,
+        "officer": "Ardi"
+      }
+    },
+    "524041141644": {
+      "Februari": {
+        "bill": 226054,
+        "paid": true
+      },
+      "Juli": {
+        "officer": "dtya",
+        "bill": 263260,
+        "paid": true
+      },
+      "April": {
+        "bill": 212670,
+        "paid": true,
+        "officer": "adtyyyyyyy"
+      },
+      "Oktober": {
+        "bill": 258798
+      },
+      "September": {
+        "paid": true,
+        "bill": 255824,
+        "officer": "dtya"
+      },
+      "Mei": {
+        "officer": "Bagas",
+        "bill": 252850,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true
+      },
+      "Agustus": {
+        "paid": true,
+        "bill": 263260,
+        "officer": "dtya"
+      },
+      "Januari": {
+        "bill": 153207,
+        "paid": true
+      },
+      "Maret": {
+        "bill": 199285,
+        "paid": true
+      },
+      "Juni": {
+        "officer": "dtya",
+        "bill": 261773,
+        "paid": true
+      }
+    },
+    "524041143813": {
+      "April": {
+        "bill": 5445,
+        "officer": "adtyyyyyyy",
+        "paid": true
+      },
+      "Januari": {
+        "bill": 8445,
+        "paid": true
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 5445,
+        "notes": "Mbk ipah"
+      },
+      "Agustus": {
+        "paid": true,
+        "bill": 8445,
+        "notes": "WS TITIP SEK",
+        "officer": "Ardan"
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 8445
+      },
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true,
+        "bill": 8445,
+        "officer": "Ardan"
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 5445
+      },
+      "September": {
+        "officer": "dtya",
+        "notes": "titip warung",
+        "bill": 8445,
+        "paid": true
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 8445,
+        "officer": "dtya"
+      },
+      "Oktober": {
+        "bill": 8445
+      }
+    },
+    "524041464087": {
+      "Januari": {
+        "paid": true,
+        "bill": 47138
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 42237,
+        "officer": "dtya"
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 43593,
+        "notes": "Mbah amat"
+      },
+      "September": {
+        "paid": true,
+        "bill": 41148,
+        "officer": "dtya"
+      },
+      "April": {
+        "officer": "eh",
+        "paid": true,
+        "bill": 45771
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 41148
+      },
+      "Juni": {
+        "bill": 49316,
+        "paid": true,
+        "officer": "Ardi"
+      },
+      "Maret": {
+        "bill": 33792,
+        "paid": true
+      },
+      "Mei": {
+        "bill": 48771,
+        "paid": true,
+        "officer": "Bagas",
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)"
+      }
+    },
+    "524041141756": {
+      "Juli": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 68918
+      },
+      "Maret": {
+        "bill": 57206,
+        "paid": true
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 66462
+      },
+      "Mei": {
+        "bill": 73274,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true,
+        "officer": "Bagas"
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 79263
+      },
+      "April": {
+        "bill": 63195,
+        "paid": true,
+        "officer": "ehh"
+      },
+      "Agustus": {
+        "bill": 69462,
+        "paid": true,
+        "officer": "dtya"
+      },
+      "September": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 71640
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 77630
+      }
+    },
+    "524041141677": {
+      "April": {
+        "paid": true,
+        "bill": 34881,
+        "officer": "adtyyyyyyy"
+      },
+      "Januari": {
+        "bill": 25902,
+        "paid": true
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "bill": 24714,
+        "paid": true
+      },
+      "Juni": {
+        "bill": 28080,
+        "paid": true,
+        "officer": "Ardan"
+      },
+      "Mei": {
+        "paid": true,
+        "bill": 27536,
+        "officer": "Ardan",
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)"
+      },
+      "September": {
+        "officer": "dtya",
+        "bill": 25902,
+        "paid": true
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 18150
+      },
+      "Oktober": {
+        "bill": 30258
+      },
+      "Juli": {
+        "bill": 24714,
+        "officer": "dtya",
+        "paid": true
+      },
+      "Februari": {
+        "notes": "Titip ardi",
+        "paid": true,
+        "bill": 21318
+      }
+    },
+    "524041523937": {
+      "Maret": {
+        "bill": 11814,
+        "paid": true
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 17586
+      },
+      "September": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 13278
+      },
+      "Juli": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 13836
+      },
+      "April": {
+        "paid": true,
+        "bill": 11022,
+        "officer": "adtyyyyyyy"
+      },
+      "Januari": {
+        "bill": 10862,
+        "paid": true
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "bill": 12721,
+        "paid": true
+      },
+      "Mei": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 15606,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)"
+      },
+      "Februari": {
+        "bill": 12210,
+        "paid": true
+      }
+    },
+    "524041464730": {
+      "Februari": {
+        "paid": true,
+        "bill": 16566,
+        "notes": "Mbok no"
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 22338
+      },
+      "Juli": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 8631
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 49860
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 13002
+      },
+      "Mei": {
+        "bill": 21942,
+        "officer": "Bagas",
+        "paid": true,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)"
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "bill": 23922,
+        "paid": true
+      },
+      "September": {
+        "bill": 36792,
+        "paid": true,
+        "officer": "dtya"
+      },
+      "April": {
+        "paid": true,
+        "officer": "eh",
+        "bill": 16566
+      }
+    },
+    "524041140276": {
+      "Januari": {
+        "bill": 53331,
+        "paid": true
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 51153,
+        "officer": "Ardi"
+      },
+      "April": {
+        "paid": true,
+        "notes": "",
+        "officer": "ardan",
+        "bill": 47064
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "bill": 51153,
+        "paid": true
+      },
+      "Mei": {
+        "paid": true,
+        "officer": "Ardan",
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "bill": 51153
+      },
+      "Oktober": {
+        "bill": 31787
+      },
+      "Februari": {
+        "notes": "Titip fajar",
+        "paid": true,
+        "bill": 57409
+      },
+      "September": {
+        "paid": true,
+        "bill": 50064,
+        "officer": "dtya"
+      },
+      "Maret": {
+        "paid": true,
+        "notes": "Titip fajar",
+        "bill": 42004
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 52242
+      }
+    },
+    "524041352873": {
+      "September": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 8445
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 8445,
+        "officer": "Ardi"
+      },
+      "Oktober": {
+        "bill": 8445
+      },
+      "Agustus": {
+        "bill": 8445,
+        "paid": true,
+        "officer": "dtya"
+      }
+    },
+    "524041464748": {
+      "Februari": {
+        "bill": 8977,
+        "paid": true
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 14022
+      },
+      "Juli": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 16398
+      },
+      "Januari": {
+        "bill": 11791,
+        "paid": true
+      },
+      "Mei": {
+        "bill": 13093,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Bagas",
+        "paid": true
+      },
+      "Maret": {
+        "bill": 9535,
+        "paid": true
+      },
+      "Juni": {
+        "bill": 14022,
+        "officer": "Ardi",
+        "paid": true
+      },
+      "September": {
+        "bill": 14814,
+        "officer": "dtya",
+        "paid": true
+      },
+      "April": {
+        "paid": true,
+        "officer": "eh",
+        "bill": 9907
+      }
+    },
+    "524041137139": {
+      "Januari": {
+        "bill": 21150,
+        "paid": true
+      },
+      "Juli": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 19962
+      },
+      "Agustus": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 19962
+      },
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true,
+        "officer": "Ardi",
+        "bill": 18378
+      },
+      "Maret": {
+        "bill": 14982,
+        "paid": true
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 19962
+      },
+      "Oktober": {
+        "bill": 16794
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 16962,
+        "notes": "Partinah"
+      },
+      "September": {
+        "bill": 19566,
+        "paid": true,
+        "officer": "dtya"
+      },
+      "April": {
+        "paid": true,
+        "officer": "adtyyyyyyy",
+        "bill": 16170
+      }
+    },
+    "524041143273": {
+      "April": {
+        "bill": 199285,
+        "paid": true,
+        "officer": "eh"
+      },
+      "Februari": {
+        "bill": 200772,
+        "paid": true,
+        "notes": "Mas didin"
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 175515
+      },
+      "Januari": {
+        "paid": true,
+        "bill": 205259
+      },
+      "Juni": {
+        "paid": true,
+        "bill": 209721,
+        "officer": "Ardi"
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 169541
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 188900,
+        "officer": "dtya"
+      },
+      "Mei": {
+        "bill": 205259,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "paid": true,
+        "officer": "Bagas"
+      },
+      "September": {
+        "officer": "dtya",
+        "bill": 150233,
+        "paid": true
+      },
+      "Oktober": {
+        "bill": 133874
+      }
+    },
+    "524041516672": {
+      "Juli": {
+        "officer": "Ardi",
+        "bill": 10118,
+        "paid": true
+      },
+      "Januari": {
+        "bill": 9560,
+        "paid": true
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 6932
+      },
+      "Agustus": {
+        "bill": 11605,
+        "paid": true,
+        "officer": "Ardan",
+        "notes": "titip"
+      },
+      "Juni": {
+        "paid": true,
+        "officer": "Ardi",
+        "bill": 9375
+      },
+      "September": {
+        "officer": "dtya",
+        "bill": 13278,
+        "paid": true
+      },
+      "Mei": {
+        "paid": true,
+        "bill": 10118,
+        "officer": "Ardi",
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)"
+      },
+      "April": {
+        "paid": true,
+        "officer": "adtyyyyyyy",
+        "bill": 6932
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 6746
+      }
+    },
+    "524041304115": {
+      "Januari": {
+        "paid": true,
+        "bill": 58572
+      },
+      "Juni": {
+        "bill": 52583,
+        "officer": "Ardi",
+        "paid": true
+      },
+      "September": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 56939
+      },
+      "April": {
+        "bill": 54483,
+        "paid": true,
+        "officer": "adtyyyyyyy"
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 51761,
+        "notes": "Kurang 6k"
+      },
+      "Mei": {
+        "paid": true,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Ardi",
+        "bill": 58028
+      },
+      "Agustus": {
+        "bill": 60206,
+        "officer": "dtya",
+        "paid": true
+      },
+      "Maret": {
+        "bill": 46316,
+        "paid": true
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 51494,
+        "officer": "Ardi"
+      }
+    },
+    "--locks--": {
+      "April": {
+        "monthFinalized": false,
+        "billLocked": true
+      },
+      "Oktober": {
+        "billLocked": false,
+        "monthFinalized": false
+      },
+      "November": {
+        "monthFinalized": false,
+        "billLocked": false
+      },
+      "Februari": {
+        "billLocked": true,
+        "monthFinalized": true
+      },
+      "Juni": {
+        "monthFinalized": false,
+        "billLocked": true
+      },
+      "Mei": {
+        "monthFinalized": false,
+        "billLocked": true
+      },
+      "Maret": {
+        "monthFinalized": false,
+        "billLocked": true
+      },
+      "Januari": {
+        "billLocked": true,
+        "monthFinalized": true
+      },
+      "Desember": {
+        "monthFinalized": false,
+        "billLocked": false
+      },
+      "Juli": {
+        "billLocked": true,
+        "monthFinalized": false
+      },
+      "September": {
+        "monthFinalized": false,
+        "billLocked": true
+      },
+      "Agustus": {
+        "billLocked": true,
+        "monthFinalized": false
+      }
+    },
+    "524041144123": {
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Ardan",
+        "bill": 57142,
+        "paid": true
+      },
+      "September": {
+        "notes": "titp fjr",
+        "bill": 50608,
+        "officer": "dtya",
+        "paid": true
+      },
+      "Februari": {
+        "bill": 56865,
+        "paid": true
+      },
+      "April": {
+        "officer": "dty",
+        "paid": true,
+        "bill": 57409
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 51697,
+        "officer": "dtya"
+      },
+      "Agustus": {
+        "notes": "ws titip sek",
+        "bill": 50608,
+        "officer": "Ardan",
+        "paid": true
+      },
+      "Juni": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 53331
+      },
+      "Januari": {
+        "bill": 63132,
+        "paid": true
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 52509
+      },
+      "Oktober": {
+        "bill": 51697
+      }
+    },
+    "524041114669": {
+      "Januari": {
+        "paid": true,
+        "bill": 53672
+      },
+      "Juli": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 64562
+      },
+      "Agustus": {
+        "paid": true,
+        "bill": 59661,
+        "officer": "dtya"
+      },
+      "Maret": {
+        "bill": 43049,
+        "paid": true
+      },
+      "September": {
+        "bill": 53127,
+        "paid": true,
+        "officer": "dtya"
+      },
+      "Mei": {
+        "officer": "Ardan",
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "bill": 51494,
+        "paid": true
+      },
+      "Oktober": {
+        "bill": 50949
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 51761
+      },
+      "April": {
+        "officer": "adtyyyyyyy",
+        "bill": 51761,
+        "paid": true
+      },
+      "Juni": {
+        "paid": true,
+        "bill": 53127,
+        "officer": "dtya"
+      }
+    },
+    "524041136709": {
+      "Oktober": {
+        "bill": 27536
+      },
+      "Juli": {
+        "officer": "dtya",
+        "bill": 31892,
+        "paid": true
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 22110
+      },
+      "September": {
+        "bill": 28080,
+        "paid": true,
+        "officer": "dtya"
+      },
+      "Januari": {
+        "bill": 29714,
+        "paid": true
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 35426
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "paid": true,
+        "bill": 33525
+      },
+      "April": {
+        "paid": true,
+        "bill": 28347,
+        "officer": "ardan"
+      },
+      "Agustus": {
+        "bill": 28625,
+        "paid": true,
+        "officer": "dtya"
+      },
+      "Mei": {
+        "bill": 30258,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Bagas",
+        "paid": true
+      }
+    },
+    "524041141715": {
+      "Juli": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 25902
+      },
+      "Februari": {
+        "paid": true,
+        "bill": 10836
+      },
+      "April": {
+        "officer": "eh",
+        "paid": true,
+        "bill": 13398
+      },
+      "Oktober": {
+        "bill": 40059
+      },
+      "September": {
+        "paid": true,
+        "bill": 41148,
+        "officer": "dtya"
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 42782
+      },
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "bill": 17586,
+        "officer": "Bagas",
+        "paid": true
+      },
+      "Maret": {
+        "bill": 9907,
+        "paid": true
+      },
+      "Januari": {
+        "bill": 14814,
+        "paid": true
+      },
+      "Juni": {
+        "paid": true,
+        "bill": 23130,
+        "officer": "Ardi"
+      }
+    },
+    "524041508063": {
+      "Juni": {
+        "officer": "dtya",
+        "bill": 19566,
+        "paid": true
+      },
+      "April": {
+        "bill": 17358,
+        "paid": true,
+        "officer": "ardan"
+      },
+      "Mei": {
+        "officer": "Ardan",
+        "bill": 18774,
+        "paid": true,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)"
+      },
+      "September": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 19962
+      },
+      "Januari": {
+        "bill": 23130,
+        "paid": true
+      },
+      "Maret": {
+        "paid": true,
+        "bill": 15378
+      },
+      "Februari": {
+        "paid": true,
+        "notes": "Mas rudy",
+        "bill": 16566
+      },
+      "Juli": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 25902
+      },
+      "Agustus": {
+        "bill": 22338,
+        "officer": "Ardan",
+        "paid": true,
+        "notes": "TITIP FAJAR"
+      }
+    },
+    "524041136725": {
+      "Juli": {
+        "bill": 9932,
+        "paid": true,
+        "officer": "dtya"
+      },
+      "September": {
+        "paid": true,
+        "officer": "dtya",
+        "bill": 9932,
+        "notes": "titip warung"
+      },
+      "Oktober": {
+        "bill": 9932
+      },
+      "April": {
+        "paid": true,
+        "officer": "ardan",
+        "bill": 7676
+      },
+      "Januari": {
+        "bill": 10862,
+        "paid": true
+      },
+      "Februari": {
+        "bill": 7862,
+        "paid": true,
+        "notes": "Titip Fajar"
+      },
+      "Juni": {
+        "bill": 9932,
+        "paid": true,
+        "officer": "Ardi"
+      },
+      "Maret": {
+        "notes": "titipp lek sar",
+        "bill": 7304,
+        "paid": true
+      },
+      "Mei": {
+        "paid": true,
+        "bill": 10118,
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Ardan"
+      },
+      "Agustus": {
+        "officer": "dtya",
+        "bill": 10676,
+        "paid": true
+      }
+    },
+    "524041141636": {
+      "Februari": {
+        "bill": 82797,
+        "paid": true
+      },
+      "Agustus": {
+        "paid": true,
+        "bill": 10676,
+        "officer": "Ardan"
+      },
+      "Juli": {
+        "paid": true,
+        "bill": 10676,
+        "officer": "dtya"
+      },
+      "Maret": {
+        "bill": 71363,
+        "paid": true
+      },
+      "Januari": {
+        "bill": 81441,
+        "paid": true
+      },
+      "Mei": {
+        "notes": "Penyesuaian biaya kerugian operasional (+3.000)",
+        "officer": "Bagas",
+        "bill": 81441,
+        "paid": true
+      },
+      "September": {
+        "officer": "dtya",
+        "paid": true,
+        "bill": 10304
+      },
+      "April": {
+        "bill": 83342,
+        "paid": true,
+        "officer": "adtyyyyyyy"
+      },
+      "Oktober": {
+        "bill": 11048
+      },
+      "Juni": {
+        "officer": "Ardi",
+        "bill": 71640,
+        "paid": true
+      }
+    }
+  }
+}

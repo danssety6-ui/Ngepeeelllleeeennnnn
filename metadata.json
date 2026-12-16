@@ -1,0 +1,5 @@
+{
+  "name": "Remix Electricity Bill Recorder",
+  "description": "An application to record, manage, and export electricity bills for the Tegal Ngandong area. It features data import/export, automated data fetching via API, and real-time data synchronization.",
+  "requestFramePermissions": []
+}
