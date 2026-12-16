@@ -1,3 +1,5 @@
-/payment       /payment.html    200
-/payment.html  /payment.html    200
-/*             /index.html      200
+/api/cekpln     /.netlify/functions/cekpln     200!
+/api/cekpln-v2  /.netlify/functions/cekpln-v2  200!
+/api/my-ip      /.netlify/functions/my-ip      200!
+/payment        /payment.html                  200
+/*              /index.html                    200

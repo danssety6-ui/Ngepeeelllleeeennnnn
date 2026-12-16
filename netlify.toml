@@ -1,14 +1,34 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/cekpln"
+  to = "/.netlify/functions/cekpln"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/cekpln-v2"
+  to = "/.netlify/functions/cekpln-v2"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/my-ip"
+  to = "/.netlify/functions/my-ip"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/payment"
-  to = "/payment.html"
-  status = 200
-
-[[redirects]]
-  from = "/payment.html"
   to = "/payment.html"
   status = 200
 

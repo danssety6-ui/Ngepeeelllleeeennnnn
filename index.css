@@ -1,7 +1,4 @@
 /* Global stylesheet for Pencatatan Tagihan Listrik */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 body {
   margin: 0;

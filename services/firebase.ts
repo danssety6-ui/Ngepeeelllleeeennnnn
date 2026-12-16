@@ -15,7 +15,7 @@ const firebaseConfig = {
     measurementId: "G-8BRLXRQW3F"
 };
 
-// FIX: Switched to Firebase v8 compat initialization.
-const app = firebase.initializeApp(firebaseConfig);
-export const auth = firebase.auth();
-export const db = firebase.firestore();
+// FIX: Switched to Firebase v8 compat initialization with duplicate-init guard.
+const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+export const auth = firebase.auth(app);
+export const db = firebase.firestore(app);

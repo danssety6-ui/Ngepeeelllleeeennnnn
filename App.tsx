@@ -103,24 +103,63 @@ const LoginPage: React.FC = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    const handleLogin = (e: React.FormEvent) => {
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!username || !password) {
+        const cleanedUsername = username.trim();
+        if (!cleanedUsername || !password) {
             setError('Username dan password harus diisi.');
             return;
         }
         setLoading(true);
         setError('');
-        const email = `${username}@km.com`;
-        auth.signInWithEmailAndPassword(email, password)
-            .catch((error) => {
-                 let message = "Terjadi kesalahan.";
-                 if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
-                     message = 'Username atau password salah.';
-                 }
-                 setError(message);
-            })
-            .finally(() => setLoading(false));
+        const email = cleanedUsername.includes('@') ? cleanedUsername : `${cleanedUsername}@km.com`;
+
+        try {
+            await auth.signInWithEmailAndPassword(email, password);
+        } catch (error: any) {
+            console.error('Login error:', error);
+            const code = error?.code || '';
+
+            // Fallback jika browser memblokir IndexedDB / LocalStorage (mode privat / WebView)
+            if (code === 'auth/web-storage-unsupported' || code === 'auth/internal-error') {
+                try {
+                    await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+                    await auth.signInWithEmailAndPassword(email, password);
+                    return;
+                } catch (retryError: any) {
+                    console.error('Login retry error:', retryError);
+                    error = retryError;
+                }
+            }
+
+            const finalCode = error?.code || '';
+            let message = `Terjadi kesalahan saat login${finalCode ? ` (${finalCode})` : ''}.`;
+
+            if (
+                finalCode === 'auth/wrong-password' ||
+                finalCode === 'auth/user-not-found' ||
+                finalCode === 'auth/invalid-credential' ||
+                finalCode === 'auth/invalid-login-credentials'
+            ) {
+                message = 'Username atau password salah.';
+            } else if (finalCode === 'auth/invalid-email') {
+                message = 'Format username tidak valid. Pastikan tidak ada spasi atau karakter khusus.';
+            } else if (finalCode === 'auth/too-many-requests') {
+                message = 'Terlalu banyak percobaan login gagal. Silakan tunggu beberapa menit lalu coba lagi.';
+            } else if (finalCode === 'auth/network-request-failed') {
+                message = 'Gagal terhubung ke server login. Periksa koneksi internet atau matikan pemblokir iklan/VPN.';
+            } else if (finalCode === 'auth/user-disabled') {
+                message = 'Akun ini telah dinonaktifkan oleh administrator.';
+            } else if (finalCode === 'auth/unauthorized-domain') {
+                message = 'Domain situs ini belum terdaftar di Firebase Console (Authentication → Authorized Domains).';
+            } else if (error?.message) {
+                message = `Terjadi kesalahan (${finalCode || 'error'}): ${error.message}`;
+            }
+
+            setError(message);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -133,12 +172,12 @@ const LoginPage: React.FC = () => {
                         </svg>
                         <h2 className="card-title text-center font-bold text-2xl mt-4">Login</h2>
                     </div>
-                    {error && <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">{error}</div>}
+                    {error && <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4 text-sm break-words" role="alert">{error}</div>}
                     <form onSubmit={handleLogin}>
                         <div className="mb-4">
                             <label htmlFor="usernameInput" className="block text-gray-700 text-sm font-bold mb-2">Username</label>
                             <div className="flex">
-                                <input type="text" id="usernameInput" value={username} onChange={e => setUsername(e.target.value)} className="shadow appearance-none border rounded-l-md w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Username" required />
+                                <input type="text" id="usernameInput" value={username} onChange={e => setUsername(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} className="shadow appearance-none border rounded-l-md w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Username" required />
                                 <span className="inline-flex items-center px-3 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">@km.com</span>
                             </div>
                         </div>
@@ -240,10 +279,11 @@ const MainApp: React.FC<{ user: User }> = ({ user }) => {
             }
         }
 
-        // 2. Fetch IP Server dari backend Express (jika berjalan)
+        // 2. Fetch IP Server dari backend Express / Netlify Functions (jika berjalan)
         try {
             const sRes = await fetch('/api/my-ip', { cache: 'no-store' });
-            if (sRes.ok) {
+            const contentType = sRes.headers.get('content-type') || '';
+            if (sRes.ok && contentType.includes('application/json')) {
                 const sData = await sRes.json();
                 if (sData.serverIp) {
                     setServerIp(sData.serverIp);
@@ -566,13 +606,27 @@ const MainApp: React.FC<{ user: User }> = ({ user }) => {
                 let hitV1RateLimit = false;
                 
                 try {
-                    // Request ke backend proxy sesuai versi yang dipilih
+                    // Request ke backend proxy (Express / Netlify Functions) sesuai versi yang dipilih
                     const controller = new AbortController();
                     fetchAbortControllerRef.current = controller;
                     const endpoint = version === 'v2' ? `/api/cekpln-v2?id=${customer.id}` : `/api/cekpln?id=${customer.id}`;
-                    const response = await fetch(endpoint, { signal: controller.signal });
-                    
-                    const rawText = await response.text().catch(() => '');
+                    let response = await fetch(endpoint, { signal: controller.signal });
+                    let rawText = await response.text().catch(() => '');
+
+                    // Jika hosting statis (misal Netlify tanpa Functions) mengembalikan HTML index.html, fallback langsung ke API upstream
+                    const looksLikeAppHtml =
+                        (response.headers.get('content-type') || '').includes('text/html') &&
+                        /<!doctype html|<html/i.test(rawText) &&
+                        /Pencatatan Tagihan Listrik|<div id="root">/i.test(rawText);
+
+                    if (looksLikeAppHtml) {
+                        const directUrl = version === 'v2'
+                            ? `https://api.betabotz.eu.org/api/tools/cekbillpln?apikey=dns18&id=${encodeURIComponent(customer.id)}`
+                            : `https://anabot.my.id/api/tools/cekTagihan?noId=${encodeURIComponent(customer.id)}&type=pln&apikey=freeApikey`;
+                        response = await fetch(directUrl, { signal: controller.signal });
+                        rawText = await response.text().catch(() => '');
+                    }
+
                     let data: any = null;
                     try {
                         data = rawText ? JSON.parse(rawText) : null;
